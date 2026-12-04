@@ -91,6 +91,8 @@ var nn: NeuralNetwork = NeuralNetwork.new(input_nodes, hidden_nodes, output_node
     var output = nn.get_prediction_from_raycasts([0, 0.4, 2])
     ```
 
+    Keep `input_nodes` in sync: it must equal the **total** number of inputs the network receives — `number of raycast children + optional_val.size()`. In the NN demo that is 8 raycasts (`player.tscn`) + 1 `addition_arg` (`player.gd`), which is why `input_nodes = 9` is exported in `demo.tscn`. If you add or remove raycasts, or pass more/fewer values in `optional_val`, adjust `input_nodes` to match — otherwise `predict()` stops at `assert(a.cols == b.rows)` in `Matrix.dot_product`.
+
 5. You can use the `predict(input_array: Array[float])` function also to get predictions. Example:
 
     ```gdscript
